@@ -1,0 +1,1285 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffdf9;
+    color: #292929;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   2. NAVBAR
+========================================= */
+
+.main-navbar {
+    background: #202020;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    color: #ffb52e !important;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+    margin: 0 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #ffb52e !important;
+}
+
+.main-navbar .btn {
+    font-weight: 600;
+}
+
+
+/* =========================================
+   3. HERO SECTION
+========================================= */
+
+.hero-section {
+    background: #fff1db;
+    padding: 85px 0;
+}
+
+.hero-tag {
+    color: #e58b00;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-section h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero-section h1 span {
+    color: #ed9200;
+}
+
+.hero-description {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 480px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================
+   4. GENERAL SECTIONS
+========================================= */
+
+.section-spacing {
+    padding-top: 75px;
+    padding-bottom: 75px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #e58b00;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+
+/* =========================================
+   5. FOOD CATEGORIES
+========================================= */
+
+.category-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.category-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 10px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.category-card img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.category-card h6 {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.category-placeholder {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   6. FOOD MENU
+========================================= */
+
+.food-section {
+    background: #f8f8f8;
+}
+
+
+/* SEARCH FORM */
+
+.search-form {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.search-form input {
+    height: 48px;
+    border-radius: 25px;
+    padding-left: 20px;
+}
+
+
+/* FOOD CARDS */
+
+.food-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.13);
+}
+
+.food-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.food-placeholder {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff1db;
+    font-size: 65px;
+}
+
+.food-content {
+    padding: 20px;
+}
+
+.food-category {
+    color: #e58b00;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.food-content h5 {
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.food-content p {
+    font-size: 14px;
+    color: #777;
+    min-height: 42px;
+    line-height: 1.6;
+}
+
+.food-price {
+    color: #e58b00;
+    font-weight: bold;
+    margin: 0;
+}
+
+
+/* EMPTY MENU */
+
+.empty-menu {
+    padding: 50px 20px;
+    background: white;
+    border-radius: 15px;
+}
+
+
+/* =========================================
+   7. WHY CHOOSE FOODIE
+========================================= */
+
+.category-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   8. FOOTER
+========================================= */
+
+.footer {
+    background: #202020;
+    color: white;
+    padding: 50px 0 25px;
+}
+
+.footer h3 {
+    color: #ffb52e;
+    font-weight: bold;
+}
+
+.footer p {
+    color: #ccc;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.footer hr {
+    border-color: #555;
+    margin: 25px 0;
+}
+
+.copyright {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   9. CUSTOMER LOGIN AND REGISTRATION
+========================================= */
+
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff1db, #ffe0aa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.auth-logo {
+    color: #e58b00;
+    font-size: 35px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.auth-card h3 {
+    font-weight: bold;
+}
+
+.auth-card .form-control {
+    min-height: 46px;
+    border-radius: 10px;
+}
+
+.auth-card a {
+    color: #e58b00;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-card a:hover {
+    color: #b96c00;
+}
+
+.auth-card button {
+    font-weight: bold;
+    padding: 12px;
+}
+
+
+/* =========================================
+   10. SHOPPING CART
+========================================= */
+
+.cart-section {
+    min-height: 70vh;
+    padding: 60px 0;
+    background: #f8f8f8;
+}
+
+.cart-heading {
+    margin-bottom: 35px;
+}
+
+.cart-heading h2 {
+    font-weight: 800;
+}
+
+.cart-item-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.cart-food-image {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.cart-food-placeholder {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff1db;
+    border-radius: 12px;
+    font-size: 45px;
+}
+
+.cart-item-card h5 {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.cart-subtotal {
+    color: #e58b00;
+    font-weight: bold;
+}
+
+.quantity-input {
+    width: 75px;
+    text-align: center;
+}
+
+.cart-summary {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    position: sticky;
+    top: 20px;
+}
+
+.cart-summary h4 {
+    font-weight: bold;
+}
+
+.cart-total {
+    color: #e58b00;
+    font-weight: bold;
+}
+
+.empty-cart {
+    background: white;
+    padding: 70px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.empty-cart-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   11. CHECKOUT PAGE
+========================================= */
+
+.checkout-section {
+    background: #f8f8f8;
+    min-height: 75vh;
+    padding: 60px 0;
+}
+
+.checkout-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.checkout-card h4 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.checkout-card .form-control {
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.checkout-card textarea {
+    resize: vertical;
+}
+
+.payment-option {
+    background: #fffaf0;
+    padding: 18px;
+    border: 1px solid #eee0c8;
+    border-radius: 12px;
+}
+
+.payment-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #e58b00;
+}
+
+.payment-option label {
+    cursor: pointer;
+}
+
+.checkout-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.order-summary-card {
+    position: sticky;
+    top: 20px;
+}
+
+.checkout-section .btn-warning {
+    font-weight: bold;
+    padding: 13px;
+}
+
+
+/* =========================================
+   12. ORDER SUCCESS PAGE
+========================================= */
+
+.success-section {
+    background: #fff8eb;
+    min-height: 75vh;
+    padding: 65px 0;
+}
+
+.success-card {
+    background: white;
+    max-width: 700px;
+    margin: auto;
+    padding: 45px;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.success-icon {
+    width: 85px;
+    height: 85px;
+    line-height: 85px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 50px;
+    font-weight: bold;
+    margin: 0 auto 25px;
+}
+
+.success-card h1 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.order-details {
+    background: #fffaf0;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+
+/* =========================================
+   13. CUSTOMER ORDER HISTORY
+========================================= */
+
+.history-section {
+    min-height: 75vh;
+    background: #f8f8f8;
+    padding: 60px 0;
+}
+
+.history-heading {
+    margin-bottom: 35px;
+}
+
+.history-heading span {
+    color: #e58b00;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.history-heading h2 {
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.history-card {
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.history-price {
+    color: #e58b00;
+    font-weight: bold;
+}
+
+.empty-orders {
+    background: white;
+    padding: 70px 20px;
+    border-radius: 18px;
+}
+
+.empty-order-icon {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   14. ORDER TRACKING
+========================================= */
+
+.tracking-section {
+    background: #fff8eb;
+    min-height: 75vh;
+    padding: 60px 0;
+}
+
+.tracking-card {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.tracking-card h2 {
+    font-weight: 800;
+}
+
+.tracking-timeline {
+    margin: 35px auto;
+    max-width: 500px;
+}
+
+.tracking-step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    min-height: 75px;
+}
+
+.tracking-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 40px;
+    width: 3px;
+    height: 37px;
+    background: #ddd;
+}
+
+.tracking-dot {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    background: #e5e5e5;
+    color: #555;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.tracking-dot.completed {
+    background: #16a34a;
+    color: white;
+}
+
+.tracking-step-content h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.tracking-step-content .active-step {
+    color: #e58b00;
+    font-weight: bold;
+}
+
+.tracking-details {
+    background: #fffaf0;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+
+/* =========================================
+   15. CUSTOMER PROFILE
+========================================= */
+
+.profile-section {
+    min-height: 75vh;
+    background: #fff8eb;
+    padding: 60px 0;
+}
+
+.profile-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.profile-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffbd52;
+}
+
+.profile-avatar-placeholder {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #fff1db;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    margin: auto;
+    border: 4px solid #ffbd52;
+}
+
+.profile-form-heading {
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.profile-card .form-control {
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.profile-card textarea {
+    resize: vertical;
+}
+
+.profile-card button {
+    padding: 13px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   16. FOOD DETAILS PAGE
+========================================= */
+
+.food-detail-section {
+    background: #fffaf2;
+    padding: 55px 0;
+}
+
+.food-detail-card {
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.food-detail-image {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.food-detail-placeholder {
+    height: 430px;
+    background: #fff1db;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+}
+
+.food-detail-category {
+    display: inline-block;
+    background: #fff1db;
+    color: #c77a00;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.food-detail-title {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.food-detail-rating {
+    color: #d78a00;
+    margin-bottom: 18px;
+}
+
+.food-detail-price {
+    color: #e58b00;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.food-detail-description {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 15px 0 25px;
+}
+
+.food-availability {
+    font-size: 15px;
+}
+
+.related-food-section {
+    padding: 70px 0;
+    background: #f8f8f8;
+}
+
+.related-food-section .food-card {
+    height: 100%;
+}
+
+
+/* =========================================
+   17. ADMIN DASHBOARD
+========================================= */
+
+.admin-dashboard,
+.admin-orders-section {
+    background: #f6f7fb;
+    min-height: 80vh;
+    padding: 55px 0;
+}
+
+.admin-dashboard-heading {
+    margin-bottom: 35px;
+}
+
+.admin-dashboard-heading span {
+    color: #e58b00;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.admin-dashboard-heading h2 {
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+
+/* ADMIN STAT CARDS */
+
+.admin-stat-card {
+    background: white;
+    padding: 28px;
+    border-radius: 17px;
+    min-height: 190px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+    border-bottom: 4px solid #eee;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.admin-stat-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.admin-stat-card h6 {
+    color: #777;
+    font-weight: 600;
+}
+
+.admin-stat-card h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 10px 0;
+    color: #242424;
+}
+
+.admin-stat-card p {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 0;
+}
+
+.customers-card {
+    border-color: #3498db;
+}
+
+.food-stat-card {
+    border-color: #f39c12;
+}
+
+.category-stat-card {
+    border-color: #9b59b6;
+}
+
+.orders-stat-card {
+    border-color: #16a085;
+}
+
+.pending-stat-card {
+    border-color: #e67e22;
+}
+
+.revenue-stat-card {
+    border-color: #27ae60;
+}
+
+
+/* ADMIN MANAGEMENT LINKS */
+
+.admin-management-section {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-top: 45px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.admin-management-section h3,
+.admin-recent-orders h3 {
+    font-weight: bold;
+}
+
+.admin-management-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 23px;
+    height: 100%;
+    background: #fffaf0;
+    border: 1px solid #f2e5d0;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #292929;
+    transition: 0.3s;
+}
+
+.admin-management-link span {
+    font-size: 32px;
+}
+
+.admin-management-link strong {
+    font-size: 17px;
+}
+
+.admin-management-link small {
+    color: #777;
+}
+
+.admin-management-link:hover {
+    transform: translateY(-5px);
+    background: #fff0d5;
+    color: #c77a00;
+}
+
+
+/* ADMIN RECENT ORDERS */
+
+.admin-recent-orders {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-top: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.admin-recent-orders thead th,
+.admin-orders-table thead th {
+    background: #fff1db;
+    color: #333;
+    white-space: nowrap;
+    padding: 16px;
+}
+
+.admin-recent-orders tbody td {
+    padding: 16px;
+}
+
+
+/* =========================================
+   18. ADMIN ORDER MANAGEMENT
+========================================= */
+
+.admin-filter-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.admin-filter-card .form-control,
+.admin-filter-card .form-select {
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.admin-orders-table {
+    background: white;
+    padding: 20px;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.admin-orders-table .form-select {
+    min-width: 125px;
+}
+
+.admin-orders-table td {
+    min-width: 100px;
+}
+
+
+/* =========================================
+   19. COMMON FORM AND BUTTON STYLES
+========================================= */
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #e5a12a;
+    box-shadow: 0 0 0 0.2rem rgba(229, 139, 0, 0.15);
+}
+
+.btn-warning {
+    background-color: #ffb52e;
+    border-color: #ffb52e;
+    color: #242424;
+}
+
+.btn-warning:hover {
+    background-color: #ed9c0b;
+    border-color: #ed9c0b;
+    color: #242424;
+}
+
+.btn {
+    transition: 0.25s ease;
+}
+
+
+/* =========================================
+   20. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+
+    .main-navbar .navbar-nav {
+        align-items: flex-start !important;
+        padding-top: 15px;
+    }
+
+    .main-navbar .nav-item {
+        margin: 5px 0;
+    }
+
+    .order-summary-card {
+        position: static;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    /* HERO */
+
+    .hero-section {
+        padding: 55px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 36px;
+    }
+
+    .hero-image {
+        height: 250px;
+    }
+
+
+    /* GENERAL SECTIONS */
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .section-spacing {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+
+    /* SEARCH */
+
+    .search-form {
+        flex-direction: column;
+    }
+
+
+    /* CART */
+
+    .cart-section {
+        padding: 35px 0;
+    }
+
+    .cart-item-card {
+        padding: 15px;
+    }
+
+    .cart-food-image {
+        height: 100px;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+
+
+    /* CHECKOUT */
+
+    .checkout-section {
+        padding: 35px 0;
+    }
+
+    .checkout-card {
+        padding: 20px;
+    }
+
+
+    /* ORDER SUCCESS */
+
+    .success-card {
+        padding: 25px 18px;
+    }
+
+    .success-card h1 {
+        font-size: 24px;
+    }
+
+
+    /* ORDER HISTORY AND TRACKING */
+
+    .history-section,
+    .tracking-section {
+        padding: 35px 0;
+    }
+
+    .history-card {
+        padding: 18px;
+    }
+
+    .tracking-card {
+        padding: 22px 16px;
+    }
+
+    .tracking-details {
+        padding: 16px;
+    }
+
+
+    /* PROFILE */
+
+    .profile-section {
+        padding: 35px 0;
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+
+
+    /* FOOD DETAILS */
+
+    .food-detail-section {
+        padding: 30px 0;
+    }
+
+    .food-detail-card {
+        padding: 20px;
+    }
+
+    .food-detail-image,
+    .food-detail-placeholder {
+        height: 280px;
+    }
+
+    .food-detail-title {
+        font-size: 29px;
+    }
+
+    .related-food-section {
+        padding: 45px 0;
+    }
+
+
+    /* ADMIN DASHBOARD */
+
+    .admin-dashboard,
+    .admin-orders-section {
+        padding: 35px 0;
+    }
+
+    .admin-management-section,
+    .admin-recent-orders {
+        padding: 20px;
+    }
+
+    .admin-stat-card {
+        min-height: 160px;
+        padding: 20px;
+    }
+
+    .admin-filter-card {
+        padding: 18px;
+    }
+
+    .admin-orders-table {
+        padding: 12px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    /* AUTHENTICATION */
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-logo {
+        font-size: 30px;
+    }
+
+    /* BUTTONS */
+
+    .food-detail-card .btn {
+        margin-bottom: 8px;
+    }
+
+    /* CATEGORY CARDS */
+
+    .category-card {
+        padding: 15px 8px;
+    }
+
+    .category-card img {
+        width: 70px;
+        height: 70px;
+    }
+
+    /* TABLES */
+
+    .admin-orders-table {
+        font-size: 13px;
+    }
+
+}

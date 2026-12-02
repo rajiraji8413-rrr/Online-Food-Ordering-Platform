@@ -1,0 +1,434 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ food.name }} | Foodie</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3"
+           href="{% url 'home' %}">
+            🍔 Foodie
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#foodNavbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="foodNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}#menu">
+                        Food Menu
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'order_history' %}">
+                            My Orders
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'customer_profile' %}">
+                            My Profile
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+                        <a href="{% url 'cart' %}"
+                           class="btn btn-outline-light rounded-pill">
+                            🛒 Cart ({{ cart_count }})
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'customer_login' %}">
+                            Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{% url 'register' %}"
+                           class="btn btn-warning rounded-pill px-4">
+                            Register
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= MESSAGES ================= -->
+
+<div class="container mt-3">
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">
+
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================= FOOD DETAILS ================= -->
+
+<section class="food-detail-section">
+
+    <div class="container">
+
+
+        <!-- BREADCRUMB -->
+
+        <nav aria-label="breadcrumb" class="mb-4">
+
+            <ol class="breadcrumb">
+
+                <li class="breadcrumb-item">
+                    <a href="{% url 'home' %}">Home</a>
+                </li>
+
+                <li class="breadcrumb-item">
+                    <a href="{% url 'home' %}?category={{ food.category.id }}#menu">
+                        {{ food.category.name }}
+                    </a>
+                </li>
+
+                <li class="breadcrumb-item active">
+                    {{ food.name }}
+                </li>
+
+            </ol>
+
+        </nav>
+
+
+        <div class="food-detail-card">
+
+            <div class="row g-4 align-items-center">
+
+
+                <!-- FOOD IMAGE -->
+
+                <div class="col-lg-6">
+
+                    {% if food.image_url %}
+
+                        <img src="{{ food.image_url }}"
+                             class="food-detail-image"
+                             alt="{{ food.name }}">
+
+                    {% elif food.image %}
+
+                        <img src="{{ food.image.url }}"
+                             class="food-detail-image"
+                             alt="{{ food.name }}">
+
+                    {% else %}
+
+                        <div class="food-detail-placeholder">
+                            🍽️
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- FOOD INFORMATION -->
+
+                <div class="col-lg-6">
+
+                    <span class="food-detail-category">
+                        {{ food.category.name }}
+                    </span>
+
+                    <h1 class="food-detail-title">
+                        {{ food.name }}
+                    </h1>
+
+                    <div class="food-detail-rating">
+                        ⭐ Delicious Food
+                    </div>
+
+                    <h2 class="food-detail-price">
+                        ₹{{ food.price|floatformat:2 }}
+                    </h2>
+
+                    <hr>
+
+                    <h5>Food Description</h5>
+
+                    <p class="food-detail-description">
+                        {{ food.description }}
+                    </p>
+
+                    <div class="food-availability mb-4">
+
+                        {% if food.is_available %}
+
+                            <span class="badge bg-success">
+                                Available Now
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Currently Unavailable
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ADD TO CART -->
+
+                    {% if food.is_available %}
+
+                        {% if user.is_authenticated %}
+
+                            <form method="POST"
+                                  action="{% url 'add_to_cart' food.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn btn-warning btn-lg rounded-pill px-5">
+
+                                    🛒 Add to Cart
+
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <a href="{% url 'customer_login' %}?next={% url 'food_detail' food.id %}"
+                               class="btn btn-warning btn-lg rounded-pill px-5">
+
+                                Login to Order
+
+                            </a>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <button class="btn btn-secondary btn-lg rounded-pill px-5"
+                                disabled>
+                            Currently Unavailable
+                        </button>
+
+                    {% endif %}
+
+
+                    <a href="{% url 'home' %}#menu"
+                       class="btn btn-outline-dark btn-lg rounded-pill ms-2">
+
+                        Back to Menu
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RELATED FOOD ITEMS ================= -->
+
+<section class="related-food-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>YOU MAY ALSO LIKE</span>
+
+            <h2>Related Food Items</h2>
+
+            <p>
+                Explore more delicious food from this category.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for item in related_foods %}
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="food-card">
+
+
+                        <!-- RELATED FOOD IMAGE -->
+
+                        {% if item.image_url %}
+
+                            <img src="{{ item.image_url }}"
+                                 class="food-image"
+                                 alt="{{ item.name }}"
+                                 loading="lazy">
+
+                        {% elif item.image %}
+
+                            <img src="{{ item.image.url }}"
+                                 class="food-image"
+                                 alt="{{ item.name }}"
+                                 loading="lazy">
+
+                        {% else %}
+
+                            <div class="food-placeholder">
+                                🍽️
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="food-content">
+
+                            <h5>{{ item.name }}</h5>
+
+                            <p>
+                                {{ item.description|truncatewords:12 }}
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <h5 class="food-price">
+                                    ₹{{ item.price|floatformat:2 }}
+                                </h5>
+
+                                <a href="{% url 'food_detail' item.id %}"
+                                   class="btn btn-outline-dark btn-sm rounded-pill">
+                                    View Details
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center">
+
+                    <p class="text-muted">
+                        No related food items available.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container text-center">
+
+        <h3>🍔 Foodie</h3>
+
+        <p>
+            Good Food. Good Mood. Delivered With Love.
+        </p>
+
+        <p>
+            Explore delicious food and enjoy every bite.
+        </p>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 Foodie Online Food Ordering Platform.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
